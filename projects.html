@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Case competitions, hackathons and brand work by Talia Chan, 2024–2026.">
+<meta property="og:title" content="Talia Chan">
+<meta property="og:description" content="Case competitions, hackathons and brand work by Talia Chan, 2024–2026.">
+<meta property="og:image" content="img/talia-sunset.jpg">
+<title>Talia Chan · Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.cat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--line);margin-top:clamp(40px,6vw,80px)}
+.cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 14px 14px;display:flex;flex-direction:column;min-height:440px}
+.ch,.cf{display:flex;justify-content:space-between;gap:10px;font-size:12px;line-height:1.3}
+.ch span:last-child,.cf span:last-child{text-align:right;color:var(--mute)}
+.cf{margin-top:auto;padding-top:14px;align-items:baseline}
+.cf .no{font-size:18px}
+.cell button{all:unset;cursor:pointer;display:block;flex:1;display:grid;place-items:center;padding:26px 0 8px}
+.cover{position:relative;width:64%;aspect-ratio:3/4;background:var(--p);color:var(--c);box-shadow:0 1px 1px rgba(0,0,0,.08),6px 10px 22px rgba(0,0,0,.14);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;display:flex;flex-direction:column;justify-content:space-between;padding:10% 9%;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cover .ct{font-weight:500;font-size:clamp(15px,1.4vw,19px);line-height:1.05;letter-spacing:-.02em}
+.cover .cs{font-size:10px;opacity:.75;line-height:1.3}
+.cover svg{width:62%;align-self:center;overflow:visible}
+.cover svg *{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cell button:hover .cover,.cell button:focus-visible .cover{box-shadow:0 2px 2px rgba(0,0,0,.08),10px 22px 40px rgba(0,0,0,.2)}
+.cell button:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.hint{font-size:14px;color:var(--mute);margin:16px 0 0}
+
+/* case panel */
+#panel{position:fixed;inset:0;z-index:28}
+.scrim{position:absolute;inset:0;background:rgba(10,8,6,.35);opacity:0;transition:opacity .35s}
+.sheet{position:absolute;top:0;right:0;bottom:0;width:min(680px,100%);background:var(--bg);color:var(--ink);overflow-y:auto;translate:100% 0;transition:translate .4s cubic-bezier(.2,.7,.2,1);box-shadow:-20px 0 60px rgba(0,0,0,.18);padding:22px clamp(20px,4vw,48px) 64px}
+#panel.open .scrim{opacity:1}#panel.open .sheet{translate:0 0}
+.close{all:unset;cursor:pointer;font-size:14px;float:right;padding:10px 0 10px 16px;min-height:24px}
+.close:focus-visible{outline:2px solid var(--acc)}
+.pbody .k{font-size:13px;color:var(--mute);margin:8px 0 0}
+.pbody h2{font-weight:500;font-size:clamp(44px,7vw,84px);line-height:.88;letter-spacing:-.055em;margin:28px 0 18px}
+.pbody .lead{font-size:22px}
+.pbody h3{font-weight:500;font-size:15px;margin:30px 0 8px;padding-top:10px;border-top:1px solid var(--ink)}
+.pbody p{margin:0 0 12px}
+.pbody ul{margin:0;padding-left:18px}.pbody li{margin:0 0 6px}
+.pbody dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 18px;margin:0;font-size:14px}
+.pbody dt{color:var(--mute);font-style:italic}.pbody dd{margin:0}
+.award{display:inline-block;font-size:13px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:3px 12px;margin:4px 0 8px}
+.filters{margin-top:clamp(28px,4vw,48px);display:grid;gap:8px}
+.frow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;font-size:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.frow .fl{width:56px;font-style:italic;color:var(--mute);font-size:13px}
+.frow button{all:unset;cursor:pointer;padding:4px 0;color:var(--mute);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.frow button:hover{color:var(--ink)}
+.frow button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.frow button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.filters .hint{margin-top:6px}
+.cell[hidden]{display:none}
+.empty{grid-column:1/-1;padding:60px 14px;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media(max-width:520px){.frow .fl{width:100%}}
+@media(max-width:1000px){.cat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cell{min-height:0}.cover{width:56%}.cat{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.cover,.sheet,.scrim{transition:none}}
+/* ===== archive board: objects floating in a field, mono lists either side ===== */
+.board{position:relative;min-height:100svh;display:grid;grid-template-columns:220px minmax(0,1fr) 220px;gap:28px;padding:84px var(--g) 140px;isolation:isolate}
+.field{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.field img{width:110%;height:110%;margin:-5%;object-fit:cover;filter:blur(3px) saturate(.7) brightness(1.15)}
+.field::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 62%,#bcd0ea 20%);mix-blend-mode:normal;opacity:.82;transition:background .6s}
+.side-l,.side-r{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.board h1{font:inherit;font-size:11px;margin:0 0 26px;padding-bottom:6px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between}
+.board i{font-style:normal;opacity:.6}
+.fl{display:flex;justify-content:space-between;margin:22px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--ink);font-size:11px}
+.frow{display:flex;flex-direction:column;border:0;padding:0;gap:0;align-items:stretch}
+.frow .fl{width:100%;font-style:normal;color:var(--ink)}
+.frow button{width:100%}
+.frow button,.idx button,.side-r a{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:11px;color:var(--ink);text-decoration:none}
+.frow button[data-v=""]{display:none}
+.frow button[aria-pressed=true]{background:var(--ink);color:var(--bg);padding-inline:4px;margin-inline:-4px}
+.frow button:hover,.idx button:hover,.side-r a:hover{opacity:.55}
+.frow button:focus-visible,.idx button:focus-visible{outline:2px solid var(--acc)}
+.idx{list-style:none;margin:0;padding:0;counter-reset:i}
+.idx li{counter-increment:i}.idx li.off{opacity:.3}
+.idx button::before{content:counter(i,decimal-leading-zero);opacity:.5;margin-right:8px}
+.idx button{justify-content:flex-start}
+.mid{position:relative}
+.about{max-width:34ch;margin:0 auto;text-align:left;font-size:11px;text-transform:none;letter-spacing:0}
+.surprise{all:unset;cursor:pointer;display:block;font:11px "IBM Plex Mono",monospace;text-transform:uppercase;margin:22px auto 0;padding:6px 18px;border:1px solid var(--ink);border-radius:50%;font-size:11px}
+.surprise:hover{background:var(--ink);color:var(--bg)}
+.board .filters{margin:0;display:block}
+.board .hint{margin-top:18px;font-size:11px;color:var(--ink);opacity:.6}
+/* the catalogue becomes loose objects */
+.board .cat{display:block;position:relative;height:1180px;border:0;margin:40px 0 0}
+.board .cell{position:absolute;border:0;padding:0;min-height:0;width:clamp(130px,13vw,190px);display:block;transition:opacity .5s,filter .5s,translate .5s}
+.board .cell .ch,.board .cell .cf{display:none}
+.board .cell button{padding:0;display:block}
+.board .cover{width:100%;rotate:0deg;box-shadow:0 1px 1px rgba(0,0,0,.1),0 26px 40px -14px rgba(20,30,50,.45)}
+.board .cell::after{content:attr(data-label);position:absolute;left:0;top:100%;margin-top:12px;font:11px/1.4 "IBM Plex Mono",monospace;text-transform:uppercase;white-space:nowrap;opacity:0;translate:0 -4px;transition:.3s}
+.board .cell:hover::after,.board .cell.hot::after{opacity:1;translate:0 0}
+.board .cell:hover,.board .cell.hot{z-index:3}
+.board .cell.hot .cover{translate:0 -8px}
+.board .cell.off{opacity:.18;filter:grayscale(1) blur(1px)}
+@media(prefers-reduced-motion:no-preference){.board .cell{animation:drift 9s ease-in-out infinite;animation-delay:var(--dl)}}
+@keyframes drift{50%{translate:0 -10px}}
+.board .cell:nth-child(1){left:6%;top:0;--r:-4deg;--dl:-1s}
+.board .cell:nth-child(2){left:58%;top:40px;--r:3deg;--dl:-3s}
+.board .cell:nth-child(3){left:30%;top:250px;--r:-2deg;--dl:-5s}
+.board .cell:nth-child(4){left:72%;top:360px;--r:5deg;--dl:-2s}
+.board .cell:nth-child(5){left:2%;top:470px;--r:2deg;--dl:-6s}
+.board .cell:nth-child(6){left:44%;top:600px;--r:-5deg;--dl:-4s}
+.board .cell:nth-child(7){left:16%;top:850px;--r:4deg;--dl:-7s}
+.board .cell:nth-child(8){left:64%;top:880px;--r:-3deg;--dl:-8s}
+@media(max-width:1000px){
+ .board{grid-template-columns:minmax(0,1fr)}.side-l,.side-r{position:static}
+ .board .cat{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}
+ .board .cell{position:relative;left:auto!important;top:auto!important;width:auto;margin-bottom:28px}
+ .board .cell::after{opacity:1;translate:0 0;white-space:normal}
+}
+
+.pfig{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;margin:22px 0 6px}.pfig img{width:100%;height:220px;object-fit:cover}
+.field img{position:absolute;margin:0;inset:-3%;width:106%;height:106%;object-position:50% 40%}
+
+.board .cell{transition:opacity .5s,filter .5s,translate .5s,left .8s cubic-bezier(.2,.7,.2,1),top .8s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:1000px){.board .cell{transition:opacity .5s,filter .5s}}
+.field img{filter:blur(9px) saturate(.75) brightness(1.12)}
+.watch{padding-left:1.1em}.watch li{margin:4px 0}.watch a{text-decoration-thickness:1px;text-underline-offset:3px}
+.cell button{width:100%}.cover.logo{display:block}.cover.logo{padding:0}.cover.logo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cover.logo .cs,.cover.logo .ct{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pmedia{margin:22px 0 18px}.pmedia img,.pmedia video{display:block;width:100%;height:auto;box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
+.pmedia.vert{max-width:300px;margin-left:auto;margin-right:auto}.posters.tall img{aspect-ratio:517/806}
+.reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px 0 6px;padding-bottom:10px;scrollbar-width:thin}.reel a{flex:0 0 82%;scroll-snap-align:start}.reel img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;box-shadow:0 12px 28px -18px rgba(0,0,0,.5)}.reel-k{font:11px/1.4 "IBM Plex Mono",monospace;text-transform:uppercase;opacity:.6;margin:4px 0 22px}
+.posters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 22px}.posters img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}@media (max-width:640px){.posters{grid-template-columns:repeat(2,1fr)}}.pmedia figcaption{font:11px/1.4 "IBM Plex Mono",monospace;text-transform:uppercase;margin-top:8px;opacity:.65}
+</style>
+</head>
+<body data-mood="">
+
+<header class="run"><a class="home" href="index.html">Talia Chan</a><span class="now" id="now">Projects</span><nav><a href="index.html">Career</a><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="mailto:taliachristen@gmail.com">Contact</a></nav></header>
+
+<section class="board">
+  <div class="field" aria-hidden="true"><img src="img/fall-park.jpg" alt=""></div>
+  <aside class="side-l mono">
+    <h1>Projects <i>(8)</i></h1>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <div class="frow" data-f="role"><p class="fl">Role <i>(5)</i></p><button aria-pressed="true" data-v="">All<i>(8)</i></button><button aria-pressed="false" data-v="designer">Designer<i>(6)</i></button><button aria-pressed="false" data-v="pm">Project manager<i>(3)</i></button><button aria-pressed="false" data-v="brand">Brand lead<i>(4)</i></button><button aria-pressed="false" data-v="content">Content creator<i>(1)</i></button><button aria-pressed="false" data-v="strategist">Strategist<i>(3)</i></button></div>
+    <div class="frow" data-f="type"><p class="fl">Type <i>(6)</i></p><button aria-pressed="true" data-v="">All<i>(8)</i></button><button aria-pressed="false" data-v="hackathon">Hackathon<i>(3)</i></button><button aria-pressed="false" data-v="casecomp">Case competition<i>(3)</i></button><button aria-pressed="false" data-v="product">Digital product<i>(5)</i></button><button aria-pressed="false" data-v="branding">Branding<i>(3)</i></button><button aria-pressed="false" data-v="social">Social media<i>(1)</i></button><button aria-pressed="false" data-v="strategy">Strategy<i>(2)</i></button></div>
+    <p class="hint mono" aria-live="polite"><span id="fcount">Eight entries.</span></p>
+  </div>
+
+  </aside>
+  <div class="mid">
+    <p class="about mono">An archive of case competitions, hackathons and brand work, 2024–2026. Things I made with other people, mostly in under a weekend. Pick something up to read about it.</p>
+    <button class="surprise mono" type="button">Surprise me</button>
+  <div class="cat">
+
+    <article class="cell" data-label="2nd of 35 · UBC BizTech Kickstart" data-mood="relay" data-role="pm strategist brand" data-type="hackathon casecomp product strategy">
+      <div class="ch"><span>Product</span><span>2026</span></div>
+      <button aria-label="Open Relay"><span class="cover logo" style="--p:#f4dcc6;--c:#17243d"><span class="cs">UBC BizTech Kickstart</span>
+        <img src="img/proj/relay-logo.jpg" alt="" loading="lazy">
+        <span class="ct">Relay</span></span></button>
+      <div class="cf"><span class="no">①</span><span>2nd of 35 · UBC BizTech Kickstart</span></div>
+      <template>
+        <p class="k">① Product · 2026</p><h2>Relay</h2><span class="award">2nd of 35 teams · UBC BizTech Kickstart 2026</span>
+        <figure class="pmedia"><img src="img/proj/relay-cover.jpg" alt="Relay title slide: Your parents’ tech problems, fixed from anywhere, in one tap" loading="lazy"><figcaption>The pitch deck</figcaption></figure>
+        <p class="lead">Your parents’ tech problems, fixed from anywhere, in one tap.</p>
+        <p>First-gen and immigrant students are their family’s tech support, usually from far away, where a two-minute fix turns into forty. With Relay, you describe the problem and send a link. Your parent taps once, sees exactly what will change first, and gets every step in their own language.</p>
+        <figure class="pmedia"><img src="img/pitching.jpg" alt="Talia pitching Relay on stage with a microphone" loading="lazy"><figcaption>Pitching Relay at Kickstart</figcaption></figure>
+        <h3>Credits</h3><dl><dt>Project Manager, Outreach, Branding &amp; Strategy</dt><dd>Talia Chan</dd><dt>Made for</dt><dd>UBC BizTech Kickstart 2026</dd></dl>
+        <h3>What I did</h3><ul><li>Ran the project: timeline, roles and deliverables.</li><li>Led outreach: the conversations with students and parents behind our research.</li><li>Created the branding.</li><li>Supported the business strategy.</li></ul>
+        <h3>What we heard</h3><ul><li><b>4/5</b> average usefulness from students, because the link stays in the chat to reread.</li><li><b>$4 a month</b> is what students said they’d pay.</li><li><b>100%</b> of parents we spoke to would open a Relay link their child sent.</li></ul>
+        <h3>The model</h3><p>Families are how it grows: five free links a month, then $4. Businesses are how it earns: banks and phone companies pay $1 per finished fix instead of $13.50 for an agent ticket, which saves one support team about $12,500 a month.</p>
+        <figure class="pmedia"><img src="img/proj/relay-chat.jpg" alt="Slide: The same link, sent by the business, beside a support chat that sends a Relay link" loading="lazy"><figcaption>The same link, sent by a business</figcaption></figure>
+        <h3>From the deck</h3>
+        <div class="reel" tabindex="0" aria-label="Relay slides, scroll sideways"><a href="img/proj/deck/relay-02.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/relay-02.jpg" alt="Slide 2 of the Relay deck" loading="lazy"></a><a href="img/proj/deck/relay-03.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/relay-03.jpg" alt="Slide 3 of the Relay deck" loading="lazy"></a><a href="img/proj/deck/relay-04.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/relay-04.jpg" alt="Slide 4 of the Relay deck" loading="lazy"></a><a href="img/proj/deck/relay-07.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/relay-07.jpg" alt="Slide 7 of the Relay deck" loading="lazy"></a><a href="img/proj/deck/relay-08.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/relay-08.jpg" alt="Slide 8 of the Relay deck" loading="lazy"></a><a href="img/proj/deck/relay-09.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/relay-09.jpg" alt="Slide 9 of the Relay deck" loading="lazy"></a><a href="img/proj/deck/relay-10.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/relay-10.jpg" alt="Slide 10 of the Relay deck" loading="lazy"></a><a href="img/proj/deck/relay-11.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/relay-11.jpg" alt="Slide 11 of the Relay deck" loading="lazy"></a><a href="img/proj/deck/relay-12.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/relay-12.jpg" alt="Slide 12 of the Relay deck" loading="lazy"></a><a href="img/proj/deck/relay-14.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/relay-14.jpg" alt="Slide 14 of the Relay deck" loading="lazy"></a><a href="img/proj/deck/relay-16.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/relay-16.jpg" alt="Slide 16 of the Relay deck" loading="lazy"></a></div><p class="reel-k">11 slides · scroll sideways · click to enlarge</p>
+      </template>
+    </article>
+
+    <article class="cell" data-label="For Pinterest" data-mood="next" data-role="strategist" data-type="strategy">
+      <div class="ch"><span>Strategy</span><span>2026</span></div>
+      <button aria-label="Open What Comes Next"><span class="cover logo" style="--p:#d6eef8;--c:#c8102e"><span class="cs">A pitch for Pinterest</span>
+        <img src="img/proj/next-logo.jpg" alt="" loading="lazy">
+        <span class="ct">What Comes Next</span></span></button>
+      <div class="cf"><span class="no">②</span><span>For Pinterest</span></div>
+      <template>
+        <p class="k">② Strategy · 2026</p><h2>What Comes Next</h2><span class="award">For Pinterest</span>
+        <figure class="pmedia"><img src="img/proj/next-solution.jpg" alt="Slide: Pinterest Mini Case solution, with Popsicle and Dove products placed into Bug Girl, Miss Americana, Coconut Girl, 2016 Core and Cyber Princess boards" loading="lazy"><figcaption>One product, five aesthetics</figcaption></figure>
+        <p class="lead">A self-initiated product pitch on how brands could live inside the aesthetics Gen Z already saves.</p>
+        <p>69% of Gen Z trust visual inspiration over text or reviews, they engage 133% more with peer-like content than polished ads, and 70% of purchase preferences form before they shop. Pinterest’s discovery feed and long ad life make it the place to meet them.</p>
+        <h3>Credits</h3><dl><dt>Strategy, design &amp; deck</dt><dd>Talia Chan, solo</dd><dt>Made for</dt><dd>Pinterest, after a visit to their office with Unilever</dd></dl>
+        <figure class="pmedia"><img src="img/proj/next-office.jpg" alt="A large group photo in front of a Pinterest presentation screen at the Pinterest office" loading="lazy"><figcaption>Visiting the Pinterest office</figcaption></figure>
+        <h3>The idea</h3><p>A brand sets the guardrails, Pinterest finds the moments (Bug Girl, Coconut Girl, Cyber Princess), and the product shows up there naturally. Seen again and again across moods, passive discovery turns into long-term desire.</p>
+        <h3>Two ways to make it</h3><ul><li><b>AI-generated “organic” assets:</b> new product imagery made to feel native to one aesthetic.</li><li><b>Evolved UGC:</b> existing brand and creator content, reworked to belong in a different aesthetic world.</li></ul>
+        <figure class="pmedia"><img src="img/proj/next-concept.jpg" alt="Slide: two product concepts, AI-generated organic assets and evolved user-generated content, shown with Dove x Crumbl products" loading="lazy"><figcaption>The two product concepts</figcaption></figure>
+        <h3>How to measure it</h3><p>Saves and re-discovery as signs of lasting desire, alongside CTR, CPC and conversion to prove it sells.</p>
+        <h3>From the deck</h3>
+        <div class="reel" tabindex="0" aria-label="What Comes Next slides, scroll sideways"><a href="img/proj/deck/next-03.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/next-03.jpg" alt="Slide 3 of the What Comes Next deck" loading="lazy"></a><a href="img/proj/deck/next-06.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/next-06.jpg" alt="Slide 6 of the What Comes Next deck" loading="lazy"></a></div><p class="reel-k">2 slides · scroll sideways · click to enlarge</p>
+      </template>
+    </article>
+
+    <article class="cell" data-label="2nd of 20+ · UBC Neuroscience Case" data-mood="hand" data-role="designer brand" data-type="casecomp product">
+      <div class="ch"><span>Design</span><span>2025</span></div>
+      <button aria-label="Open Helping Hand"><span class="cover logo" style="--p:#f1c9b4;--c:#5a2414"><span class="cs">UBC Neuroscience Association</span>
+        <img src="img/proj/hand-logo.jpg" alt="" loading="lazy">
+        <span class="ct">Helping Hand</span></span></button>
+      <div class="cf"><span class="no">③</span><span>2nd of 20+ · UBC Neuroscience Case</span></div>
+      <template>
+        <p class="k">③ Design · 2025</p><h2>Helping Hand</h2><span class="award">2nd of 20+ teams · UBC Neuroscience Association Case Competition 2025</span>
+        <figure class="pmedia"><img src="img/proj/hand-app.jpg" alt="Five phone screens from the Helping Hand app: contacts, a video call and touch controls" loading="lazy"><figcaption>The app: call, then send touch</figcaption></figure>
+        <p class="lead">A device that lets someone send a comforting touch from far away.</p>
+        <p>As we age, we get touched less, and isolation speeds up cognitive decline. Helping Hand is a massage system that mimics the pressure of a real hand. A loved one controls it through an app, live, during a video call.</p>
+        <h3>Credits</h3><dl><dt>Product &amp; UX/UI Lead</dt><dd>Talia Chan</dd><dt>Research</dt><dd>Leo Yang</dd><dt>Business &amp; Strategy</dt><dd>Erin Lau</dd><dt>Built in</dt><dd>10 hours</dd><dt>Tools</dt><dd>Figma, Canva, Tinkercad</dd></dl>
+        <h3>What I did</h3><ul><li>Designed the accessible app in Figma.</li><li>Shaped the device for limited dexterity, and learned 3D modelling to prototype it.</li><li>Created the branding, product visuals and pitch deck.</li><li>Kept the team aligned on goals and deadlines.</li></ul>
+        <h3>The science, briefly</h3><ul><li>Gentle touch activates C-tactile nerve fibres, which lowers cortisol and raises oxytocin.</li><li>High cortisol is linked to memory loss. Oxytocin is linked to less neuroinflammation and protection against oxidative stress.</li><li>Touch works best when it feels mutual, so the app makes it two-way.</li></ul>
+        <h3>Thought through</h3><ul><li>Neuroethics: consent, emotional boundaries, and not replacing real touch.</li><li>Culture: different norms around touch, and religious views on simulated touch.</li></ul>
+        <figure class="pmedia"><video src="vid/hand-device.mp4" poster="vid/hand-device.jpg" autoplay muted loop playsinline aria-label="3D model of the egg-shaped Helping Hand device, opened to show the pressure pad and motors, turning slowly"></video><figcaption>The device, modelled in Tinkercad</figcaption></figure>
+        <h3>From the deck</h3>
+        <div class="reel" tabindex="0" aria-label="Helping Hand slides, scroll sideways"><a href="img/proj/deck/hand-02.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/hand-02.jpg" alt="Slide 2 of the Helping Hand deck" loading="lazy"></a><a href="img/proj/deck/hand-03.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/hand-03.jpg" alt="Slide 3 of the Helping Hand deck" loading="lazy"></a><a href="img/proj/deck/hand-04.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/hand-04.jpg" alt="Slide 4 of the Helping Hand deck" loading="lazy"></a><a href="img/proj/deck/hand-06.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/hand-06.jpg" alt="Slide 6 of the Helping Hand deck" loading="lazy"></a><a href="img/proj/deck/hand-09.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/hand-09.jpg" alt="Slide 9 of the Helping Hand deck" loading="lazy"></a><a href="img/proj/deck/hand-10.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/hand-10.jpg" alt="Slide 10 of the Helping Hand deck" loading="lazy"></a><a href="img/proj/deck/hand-11.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/hand-11.jpg" alt="Slide 11 of the Helping Hand deck" loading="lazy"></a><a href="img/proj/deck/hand-12.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/hand-12.jpg" alt="Slide 12 of the Helping Hand deck" loading="lazy"></a><a href="img/proj/deck/hand-13.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/hand-13.jpg" alt="Slide 13 of the Helping Hand deck" loading="lazy"></a></div><p class="reel-k">9 slides · scroll sideways · click to enlarge</p>
+      </template>
+    </article>
+
+    <article class="cell" data-label="Best Video Pitch · nwPlus cmd-f" data-mood="ties" data-role="pm designer" data-type="hackathon product">
+      <div class="ch"><span>Design</span><span>2025</span></div>
+      <button aria-label="Open Table Ties"><span class="cover logo" style="--p:#f2c3cf;--c:#6a1730"><span class="cs">cmd-f, nwPlus</span>
+        <img src="img/proj/ties-logo.jpg" alt="" loading="lazy">
+        <span class="ct">Table Ties</span></span></button>
+      <div class="cf"><span class="no">④</span><span>Best Video Pitch · nwPlus cmd-f</span></div>
+      <template>
+        <p class="k">④ Design · 2025</p><h2>Table Ties</h2><span class="award">Best Video Pitch · nwPlus cmd-f Hackathon 2025</span>
+        <figure class="pmedia"><img src="img/proj/ties-cover.jpg" alt="Table Ties slide: illustrated women sharing a table, An online platform that sets the table for women to connect and build together" loading="lazy"><figcaption>Sets the table for women to connect and build together</figcaption></figure>
+        <p class="lead">Project-based mentorship for women, built on the idea that there’s more than one seat at the table.</p>
+        <p>Women hold only 29% of senior management roles worldwide and are less likely to have mentors, yet mentees are 5x more likely to be promoted. Table Ties pairs mentors and mentees on real projects, so they build skills, portfolios and networks together.</p>
+        <p>Built in 24 hours at nwPlus’s cmd-f hackathon. The pitch video won the Wondershare Filmora prize, filmed with some creative acting and a makeshift lighting setup.</p>
+        <h3>Credits</h3><dl><dt>Project Manager, Product &amp; Design Lead</dt><dd>Talia Chan</dd><dt>Pitch &amp; Ideation</dt><dd>Erin Lau</dd><dt>Backend</dt><dd>Arielle F.</dd><dt>Team</dt><dd>Jessica Peng</dd><dt>Tools</dt><dd>Figma, Canva, React, Node.js, MongoDB</dd></dl>
+        <h3>What’s inside</h3><ul><li>Profiles</li><li>Project pages that show which skills a team is missing</li><li>A shared workspace</li><li>Discover, for finding mentors, peers and projects</li></ul>
+        <h3>From the deck</h3>
+        <div class="reel" tabindex="0" aria-label="Table Ties slides, scroll sideways"><a href="img/proj/deck/ties-02.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/ties-02.jpg" alt="Slide 2 of the Table Ties deck" loading="lazy"></a><a href="img/proj/deck/ties-03.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/ties-03.jpg" alt="Slide 3 of the Table Ties deck" loading="lazy"></a><a href="img/proj/deck/ties-04.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/ties-04.jpg" alt="Slide 4 of the Table Ties deck" loading="lazy"></a><a href="img/proj/deck/ties-05.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/ties-05.jpg" alt="Slide 5 of the Table Ties deck" loading="lazy"></a><a href="img/proj/deck/ties-06.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/ties-06.jpg" alt="Slide 6 of the Table Ties deck" loading="lazy"></a><a href="img/proj/deck/ties-08.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/ties-08.jpg" alt="Slide 8 of the Table Ties deck" loading="lazy"></a></div><p class="reel-k">6 slides · scroll sideways · click to enlarge</p>
+      </template>
+    </article>
+
+    <article class="cell" data-label="nwHacks 2025" data-mood="room" data-role="designer" data-type="hackathon product">
+      <div class="ch"><span>Design</span><span>2025</span></div>
+      <button aria-label="Open Roominate"><span class="cover logo" style="--p:#c6d7e4;--c:#173650"><span class="cs">nwHacks 2025</span>
+        <img src="img/proj/room-logo.jpg" alt="" loading="lazy">
+        <span class="ct">Roominate</span></span></button>
+      <div class="cf"><span class="no">⑤</span><span>nwHacks 2025</span></div>
+      <template>
+        <p class="k">⑤ Design · 2025</p><h2>Roominate</h2><span class="award">nwHacks 2025 Hackathon</span>
+        <figure class="pmedia"><img src="img/proj/room-demo.jpg" alt="Five Roominate app screens: home, alerts, schedules, expenses and roommate profiles" loading="lazy"><figcaption>The demo</figcaption></figure>
+        <p class="lead">One app for living with other people.</p>
+        <p>60% of people have had roommate problems, and 85% avoid the conversation. Roominate brings chores, shared expenses and schedules together, plus anonymous alerts for the awkward stuff.</p>
+        <h3>Credits</h3><dl><dt>UX/UI</dt><dd>Talia Chan</dd><dt>Team</dt><dd>Delia Zhang, Rachel Chiu, Tong Chanprakaisi</dd><dt>Built in</dt><dd>24 hours at nwHacks 2025</dd><dt>Tools</dt><dd>Figma, Canva, Swift, Xcode</dd></dl>
+        <h3>What we designed</h3><ul><li><b>Anonymous alerts:</b> “It’s 2am, music down?” in one tap.</li><li><b>Split expenses:</b> no second app needed.</li><li><b>Habit profiles:</b> sleep schedules and noise preferences, shared up front.</li><li><b>Shared schedules:</b> chore and trash reminders on autopilot.</li></ul>
+        <h3>From the deck</h3>
+        <div class="reel" tabindex="0" aria-label="Roominate slides, scroll sideways"><a href="img/proj/deck/room-02.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/room-02.jpg" alt="Slide 2 of the Roominate deck" loading="lazy"></a><a href="img/proj/deck/room-03.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/room-03.jpg" alt="Slide 3 of the Roominate deck" loading="lazy"></a><a href="img/proj/deck/room-04.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/room-04.jpg" alt="Slide 4 of the Roominate deck" loading="lazy"></a><a href="img/proj/deck/room-05.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/room-05.jpg" alt="Slide 5 of the Roominate deck" loading="lazy"></a><a href="img/proj/deck/room-07.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/room-07.jpg" alt="Slide 7 of the Roominate deck" loading="lazy"></a><a href="img/proj/deck/room-08.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/room-08.jpg" alt="Slide 8 of the Roominate deck" loading="lazy"></a></div><p class="reel-k">6 slides · scroll sideways · click to enlarge</p>
+      </template>
+    </article>
+
+    <article class="cell" data-label="Herschel brand campaign" data-mood="wander" data-role="pm designer" data-type="branding">
+      <div class="ch"><span>Branding</span><span>2025</span></div>
+      <button aria-label="Open Herschel Wander"><span class="cover logo" style="--p:#b9c9b0;--c:#1d3a26"><span class="cs">Brand campaign</span>
+        <img src="img/proj/wander-logo.jpg" alt="" loading="lazy">
+        <span class="ct">Herschel Wander</span></span></button>
+      <div class="cf"><span class="no">⑥</span><span>Herschel brand campaign</span></div>
+      <template>
+        <p class="k">⑥ Branding · 2025</p><h2>Herschel Wander</h2><span class="award">Herschel Supply Co. brand campaign</span>
+        <figure class="pmedia"><video src="vid/herschel.mp4" poster="vid/herschel.jpg" autoplay muted loop playsinline aria-label="Animated intro: Herschel becomes HIMschel, THISschel and MYschel as bag charms float in"></video><figcaption>Herschel, HIMschel, THISschel, MYschel: the campaign intro</figcaption></figure>
+        <p class="lead">Repositioning Herschel as the bag Gen Z takes everywhere.</p>
+        <p>One modular bag with two add-ons that goes from city to trail. We launched it with a creator trip built around movement and self-expression, plus a website takeover drawn in hand-sketched product illustrations.</p>
+        <h3>Credits</h3><dl><dt>Project Manager, UX &amp; Design Lead</dt><dd>Talia Chan</dd><dt>Built in</dt><dd>3 days</dd><dt>Tools</dt><dd>Figma, Canva, Adobe Suite</dd></dl>
+        <h3>What we built on</h3><ul><li>61% of Gen Z will pay more for sustainable products, and 58% for products that feel personal.</li><li>97% of Gen Z shoppers find inspiration on social media.</li><li>Outdoor recreation is a $1.2T economy, and 7 in 10 British Columbians took part last year.</li></ul>
+      </template>
+    </article>
+
+    <article class="cell" data-label="1M+ views · Short-form video" data-mood="social" data-role="content brand designer strategist" data-type="social branding">
+      <div class="ch"><span>Branding</span><span>2023–2025</span></div>
+      <button aria-label="Open Social"><span class="cover logo" style="--p:#e9b3a6;--c:#5c120b"><span class="cs">Muay Thai · Bright Doctor · SUS</span>
+        <img src="img/proj/social-cover.jpg" alt="" loading="lazy">
+        <span class="ct">Social</span></span></button>
+      <div class="cf"><span class="no">⑦</span><span>1M+ views · Short-form video</span></div>
+      <template>
+        <p class="k">⑦ Branding · 2023–2025</p><h2>Social</h2><span class="award">1M+ views · UBC Muay Thai, The Bright Doctor, UBC SUS</span>
+        <p class="lead">Short-form video and graphics for groups with something to say.</p>
+        <div class="pfig"><img src="img/muaythai-team.jpg" alt="The UBC Muay Thai club posing together in the gym"><img src="img/muaythai-pads.jpg" alt="Talia in Muay Thai pads outside on campus"></div>
+        <h3>UBC Muay Thai · Content Director, then VP Marketing</h3>
+        <p>UBC’s largest martial arts club, with 300+ members each semester. I turned the feed into a place where members are the stars, started Member of the Month, helped coach the women’s classes, and co-ran the club’s first women’s self-defence workshop (45+ attendees).</p>
+        <p><i>+160% engagement · +58% followers · 300K views · 80K accounts reached</i></p>
+        <figure class="pmedia"><video src="vid/muaythai-supply.mp4" poster="vid/muaythai-supply.jpg" controls muted loop playsinline preload="none" aria-label="Promo video for the club's gear supply: members unboxing gloves and pads, then walking out in shin guards and shorts"></video><figcaption>Gear supply launch video</figcaption></figure>
+        <div class="posters"><img src="img/proj/mt-hiring.jpg" alt="We Are Hiring poster with the club's tiger mascot mid-kick, listing marketing, events, internal, external and finance teams" loading="lazy"><img src="img/proj/mt-membership.jpg" alt="26/27 T1 membership poster with class times on Monday and Wednesday" loading="lazy"><img src="img/proj/mt-classes.jpg" alt="Class guide with three tiger mascots: Fundamentals, Advanced/Sparring, and Women and LGBTQ+" loading="lazy"><img src="img/proj/mt-www.jpg" alt="Comic-style poster for the Women and 2STNB class, Wednesday March 12th" loading="lazy"></div>
+        <h3>The Bright Doctor · Content Creator</h3>
+        <p>Bi-weekly videos that teach young learners about a digital product, shaped by retention data and built to hook viewers in the first three seconds.</p>
+        <p><i>500K+ views · +1,000% engagement · 10K users reached</i></p>
+        <figure class="pmedia vert"><video src="vid/brightdoc-mmi.mp4" poster="vid/brightdoc-mmi.jpg" controls muted playsinline preload="none" aria-label="Talia explains how to stand out in med school MMI interviews, then walks through The Bright Doctor's question banks"></video><figcaption>How to stand out in MMIs</figcaption></figure>
+        <div class="posters tall"><img src="img/proj/bd-1.jpg" alt="Laptop open to The Bright Doctor dashboard, 39.6K views" loading="lazy"><img src="img/proj/bd-2.jpg" alt="Day-in-the-life video for pre-med students, 296K views" loading="lazy"><img src="img/proj/bd-3.jpg" alt="POV video: nailing med school interviews with a secret weapon, 211K views" loading="lazy"><img src="img/proj/bd-4.jpg" alt="Video opening on 'Hang on, let me show you', 81.7K views" loading="lazy"></div>
+        <h3>UBC Science Undergraduate Society · Producer</h3>
+        <p>Skit-driven, trend-inspired videos and podcasts that get science students to actually watch things like mental health resources and academic opportunities. I worked with the Equity, Diversity and Inclusion working group and students outside SUS so the work reflected the whole community.</p>
+        <figure class="pmedia"><img src="img/proj/sus-set.jpg" alt="Behind the scenes of a SUS video shoot: two softbox lights, a camera, and two teams in pink and blue UBC hoodies at blenders" loading="lazy"><figcaption>On set for a SUS shoot</figcaption></figure>
+        <p><i>1M+ views in a year · AMS Constituency of the Year</i></p>
+        <ul class="watch"><li><a href="https://youtu.be/PmDtpO9SgVE" target="_blank" rel="noopener">Job Series: Computer Science</a> · writer, producer, videographer</li><li><a href="https://www.instagram.com/reel/DImQ0TxTO0A/" target="_blank" rel="noopener">Job Series: Life Sciences</a> · writer, producer, videographer</li><li><a href="https://www.instagram.com/reel/DBZv1x1S1nR/" target="_blank" rel="noopener">Jungle Safari</a> · director, writer, videographer, cast</li><li><a href="https://youtu.be/0dlCPlKfxaI" target="_blank" rel="noopener">Cooking with SUS</a> · director, videographer</li><li><a href="https://www.youtube.com/watch?v=gcg1xaYNHm8" target="_blank" rel="noopener">Podcast: How to Ace Your Finals?!?</a> · host</li><li><a href="https://open.spotify.com/episode/6pfNVj6zCgTVieeWoTaDoA" target="_blank" rel="noopener">Podcast: All Things Spooky at UBC</a> · producer, videographer</li></ul>
+      </template>
+    </article>
+
+    <article class="cell" data-label="1st place · UBC PMC Case" data-mood="nest" data-role="designer brand" data-type="casecomp product branding">
+      <div class="ch"><span>Design</span><span>2024</span></div>
+      <button aria-label="Open Hootsuite Nest"><span class="cover logo" style="--p:#e2cf9f;--c:#4a3510"><span class="cs">UBC Product Management Club × Hootsuite</span>
+        <img src="img/proj/nest-logo.jpg" alt="" loading="lazy">
+        <span class="ct">Hootsuite Nest</span></span></button>
+      <div class="cf"><span class="no">⑧</span><span>1st place · UBC PMC Case</span></div>
+      <template>
+        <p class="k">⑧ Design · 2024</p><h2>Hootsuite Nest</h2><span class="award">1st place · UBC Product Management Club × Hootsuite Case Competition 2024</span>
+        <figure class="pmedia"><img src="img/proj/nest-cover.jpg" alt="Hootsuite Nest title slide: a red egg logo reading Building foundations for authentic connection" loading="lazy"><figcaption>Building foundations for authentic connection</figcaption></figure>
+        <p class="lead">Matchmaking between brands and the creators Gen Z already trusts.</p>
+        <p>Big, complex brands (banks, schools, government) struggle to sound real to Gen Z. Nest uses Hootsuite’s trend data to pair them with creators whose audience and values fit.</p>
+        <p>We told it through Jerry, a 19-year-old who finds bank accounts scary, and Wealthsimple, who wants to reach him. 84.8% of marketers find influencer marketing effective, and Hootsuite’s listening tools mostly surfaced YouTube, not the short-form video Jerry actually watches.</p>
+        <h3>Credits</h3><dl><dt>Branding &amp; UX Lead</dt><dd>Talia Chan</dd><dt>Built in</dt><dd>5 hours</dd><dt>Tools</dt><dd>Figma, Canva</dd></dl>
+        <h3>What we designed</h3><ul><li><b>Trend insights:</b> what short-form content is landing with Gen Z right now, and who made it.</li><li><b>Tailored suggestions:</b> brands set a goal and get content ideas that match it.</li><li><b>Creator profiles:</b> match on shared values, with Hootsuite users shown first.</li></ul>
+        <h3>From the deck</h3>
+        <div class="reel" tabindex="0" aria-label="Hootsuite Nest slides, scroll sideways"><a href="img/proj/deck/nest-02.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/nest-02.jpg" alt="Slide 2 of the Hootsuite Nest deck" loading="lazy"></a><a href="img/proj/deck/nest-03.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/nest-03.jpg" alt="Slide 3 of the Hootsuite Nest deck" loading="lazy"></a><a href="img/proj/deck/nest-04.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/nest-04.jpg" alt="Slide 4 of the Hootsuite Nest deck" loading="lazy"></a><a href="img/proj/deck/nest-05.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/nest-05.jpg" alt="Slide 5 of the Hootsuite Nest deck" loading="lazy"></a><a href="img/proj/deck/nest-06.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/nest-06.jpg" alt="Slide 6 of the Hootsuite Nest deck" loading="lazy"></a><a href="img/proj/deck/nest-08.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/nest-08.jpg" alt="Slide 8 of the Hootsuite Nest deck" loading="lazy"></a><a href="img/proj/deck/nest-10.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/nest-10.jpg" alt="Slide 10 of the Hootsuite Nest deck" loading="lazy"></a><a href="img/proj/deck/nest-11.jpg" target="_blank" rel="noopener"><img src="img/proj/deck/nest-11.jpg" alt="Slide 11 of the Hootsuite Nest deck" loading="lazy"></a></div><p class="reel-k">8 slides · scroll sideways · click to enlarge</p>
+      </template>
+    </article>
+
+  </div>
+  </div>
+  <aside class="side-r mono"><p class="fl">Index <i>(8)</i></p><ol class="idx"></ol><p class="fl" style="margin-top:28px">Contact <i>(2)</i></p><a href="mailto:taliachristen@gmail.com">Email</a><a href="https://www.linkedin.com/in/taliachan/">LinkedIn</a></aside>
+  <div class="hares over" aria-hidden="true"><div class="hare"></div></div>
+</section>
+
+<div id="panel" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Project details"><button class="close">Close ✕</button><div class="pbody"></div></div></div>
+
+<section class="credits" id="credits" aria-label="Credits and contact" data-sec="Credits" data-mood="credits">
+  <div class="stills" aria-hidden="true">
+    <img src="img/driftwood.jpg" alt=""><img src="img/fall-maple.jpg" alt=""><img src="img/river-rocks.jpg" alt=""><img src="vid/canopy-wide.jpg" alt="">
+  </div>
+  <div class="stitch tr" data-stitch="V" aria-hidden="true"></div>
+  <div class="stitch bl" data-stitch="B" aria-hidden="true"></div>
+  <div class="roll">
+    <h2>Talia Chan</h2>
+    <div class="pair">
+      <div>Business Development Project Management Intern<b>Aritzia</b></div>
+      <div>Customer Strategy &amp; Planning Intern<b>Unilever</b></div>
+      <div>Marketing Coordinator Co-op<b>Kabam</b></div>
+      <div>Project Management Intern<b>Aritzia</b></div>
+      <div>Content Creator<b>The Bright Doctor</b></div>
+      <div>Creative Director<b>TEDxUBC</b></div>
+      <div>Producer &amp; On-Camera Personality<b>UBC Science Undergraduate Society</b></div>
+      <div>VP Marketing &amp; Content Director<b>UBC Muay Thai</b></div>
+      <div>Volunteer Instructor<b>Canada Learning Code</b></div>
+      <div>Accounting Assistant<b>Townline</b></div>
+    </div>
+    <p class="end"><a href="mailto:taliachristen@gmail.com">taliachristen@gmail.com</a></p>
+  </div>
+</section>
+
+<script src="site.js"></script>
+<script>
+(()=>{const cells=[...document.querySelectorAll('.cat .cell')],cnt=document.getElementById('fcount'),idx=document.querySelector('.idx');
+const SL=[[6,0],[58,40],[30,250],[72,360],[2,470],[44,600],[16,850],[64,880]];
+const words=['None','One','Two','Three','Four','Five','Six','Seven','Eight'];const sel={role:'',type:''};
+cells.forEach((c,i)=>{const li=document.createElement('li');const b=document.createElement('button');b.textContent=c.querySelector('.ct').textContent;b.addEventListener('click',()=>c.querySelector('button').click());
+ b.addEventListener('pointerenter',()=>c.classList.add('hot'));b.addEventListener('pointerleave',()=>c.classList.remove('hot'));li.append(b);idx.append(li);c._li=li});
+document.querySelectorAll('.frow').forEach(row=>row.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ sel[row.dataset.f]=sel[row.dataset.f]===b.dataset.v?'':b.dataset.v;row.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===sel[row.dataset.f]));
+ let n=0;for(const c of cells){const ok=(!sel.role||c.dataset.role.split(' ').includes(sel.role))&&(!sel.type||c.dataset.type.split(' ').includes(sel.type));c.classList.toggle('off',!ok);c._li.classList.toggle('off',!ok);c.querySelector('button').tabIndex=ok?0:-1;if(ok)n++}
+ place();
+ cnt.textContent=(n===cells.length?'Eight entries.':n?`${words[n]} of eight.`:'Nothing in that combination yet.')}));
+function place(){const on=cells.filter(c=>!c.classList.contains('off')),off=cells.filter(c=>c.classList.contains('off'));const wide=!matchMedia('(max-width:1000px)').matches;
+ [...on,...off].forEach((c,i)=>{if(wide){c.style.left=SL[i][0]+'%';c.style.top=SL[i][1]+'px'}else{c.style.left=c.style.top=''}c.style.order=i})}
+document.querySelector('.surprise').addEventListener('click',()=>{const on=cells.filter(c=>!c.classList.contains('off'));const c=on[Math.random()*on.length|0];c&&c.querySelector('button').click()});
+})();
+</script>
+
+</body>
+</html>
