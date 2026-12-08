@@ -527,3 +527,5 @@ figcaption,.cap,.sp-head,.dek,.contents .head,.ix span,.nums div{font-family:"IB
 .liner .bar{flex:1;height:2px;background:rgba(255,255,255,.15);position:relative}
 .liner .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--a);transition:width .25s linear}
 .liner .listen{margin-top:16px}
+
+.mix-note{font-size:10px;letter-spacing:.08em;opacity:.45;text-align:center;margin:clamp(18px,2.5vw,28px) 0 0}
