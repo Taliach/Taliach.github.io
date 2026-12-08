@@ -258,30 +258,35 @@
  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!still)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.2});
  vs.forEach(v=>o.observe(v));})();
 
-// about: a black stage above the contact sheet drops photos onto a pile, one at a time, then clears and starts again
-(()=>{const lib=document.querySelector('.sheet-grid');if(!lib||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- if(lib.querySelectorAll('figure').length<3)return;
- const g=lib.cloneNode(true);g.classList.add('pile','black');g.setAttribute('aria-hidden','true');
- g.querySelectorAll('[loading]').forEach(e=>e.removeAttribute('loading'));g.querySelectorAll('video').forEach(v=>{v.muted=true;v.preload='none'});
- const figs=[...g.querySelectorAll('figure')];
- const cap=document.createElement('div');cap.className='pilecap';cap.innerHTML='<span class="now" aria-live="off"></span><span>Click to pause</span>';
- lib.before(g);g.after(cap);
- const now=cap.querySelector('.now');
- let order=[],i=0,z=0,x=0,y=0,t=null,seen=false,paused=false;
- const wide=()=>!matchMedia('(max-width:700px)').matches;
- const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
- const reset=()=>{order=shuffle(figs.slice());i=0;z=0;x=(Math.random()-.5)*60;y=(Math.random()-.5)*40;figs.forEach(f=>{f.classList.remove('on','out');const v=f.querySelector('video');if(v)v.pause()})};
- const drop=()=>{if(i>=order.length){figs.forEach(f=>f.classList.add('out'));t=setTimeout(()=>{reset();tick()},700);return}
-  const f=order[i++],W=g.clientWidth,H=g.clientHeight,s=wide()?1:.5;
-  x=Math.max(-W*.22,Math.min(W*.22,x+(Math.random()-.5)*W*.16*s));y=Math.max(-H*.18,Math.min(H*.18,y+(Math.random()-.5)*H*.2));
-  const grow=i/order.length;
-  f.style.setProperty('--dx',x.toFixed(0)+'px');f.style.setProperty('--dy',y.toFixed(0)+'px');f.style.setProperty('--r',((Math.random()-.5)*9).toFixed(1)+'deg');
-  f.style.setProperty('--w',(30+grow*14+Math.random()*6).toFixed(0)+'%');f.style.setProperty('--wm',(56+grow*16).toFixed(0)+'%');
-  f.style.zIndex=++z;f.classList.remove('out');f.classList.add('on');const v=f.querySelector('video');if(v){v.play().catch(()=>{})}
-  const c=f.querySelector('figcaption');now.innerHTML=c?c.innerHTML:'';
-  t=setTimeout(tick,i===order.length?1800:620)};
- const tick=()=>{clearTimeout(t);if(!paused&&seen)drop()};
- new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen)tick();else clearTimeout(t)}),{threshold:.25}).observe(g);
- g.addEventListener('click',()=>{paused=!paused;if(!paused)tick();else clearTimeout(t)});
- reset();
+// about: the mixtape. pick a CD, get a few photos that go with the song
+(()=>{const m=document.getElementById('mix');if(!m||!window.MIX)return;
+ const D=window.MIX,discs=[...m.querySelectorAll('.disc')],img=m.querySelector('.shot img'),dots=m.querySelector('.dots'),
+  h=m.querySelector('.liner h3'),by=m.querySelector('.by'),ln=m.querySelector('.line'),path=m.querySelector('.cord path'),svg=m.querySelector('.cord'),shot=m.querySelector('.shot');
+ let cur=0,k=0,au=null;const pp=m.querySelector('.pp'),bar=m.querySelector('.bar i'),aus=D.map(t=>t.m?Object.assign(new Audio(),{preload:'none',src:t.m}):null);
+ const ui=()=>{const on=au&&!au.paused;pp.textContent=on?'❚❚ Pause':'▶ Play';discs.forEach((d,j)=>d.classList.toggle('playing',on&&j===cur))};
+ aus.forEach(a=>{if(!a)return;a.addEventListener('timeupdate',()=>{if(a===au)bar.style.width=(a.currentTime/(a.duration||30)*100)+'%'});a.addEventListener('ended',()=>{a.currentTime=0;bar.style.width='0';ui()});a.addEventListener('play',ui);a.addEventListener('pause',ui)});
+ const play=()=>{if(!au)return;au.play().catch(()=>{});};const stop=()=>{if(au){au.pause();au.currentTime=0}bar.style.width='0'};
+ const show=()=>{const p=D[cur].p[k];img.classList.remove('in');void img.offsetWidth;img.src=p.s;img.alt=p.alt;img.classList.add('in');
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===k))};
+ const cord=()=>{const d=discs[cur],r=m.getBoundingClientRect(),a=d.querySelector('.t').getBoundingClientRect(),b=shot.getBoundingClientRect();
+  svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
+  const x1=a.left+a.width/2-r.left,y1=a.bottom-r.top+8,x2=b.left+b.width*.72-r.left,y2=b.top-r.top+2,dy=Math.max(30,(y2-y1)*.6);
+  path.setAttribute('d',`M${x1},${y1} C${x1},${y1+dy} ${x2},${y2-dy} ${x2},${y2}`);
+  const L=path.getTotalLength();path.style.strokeDasharray=L;path.style.transition='none';path.style.strokeDashoffset=L;void path.getBoundingClientRect();
+  path.style.transition='stroke-dashoffset .8s cubic-bezier(.3,.7,.2,1)';path.style.strokeDashoffset=0};
+ const pick=(i,go)=>{if(i===cur&&au&&go){au.paused?play():au.pause();return}stop();cur=i;k=0;au=aus[i];const t=D[i];m.style.setProperty('--a',t.c);
+  discs.forEach((d,j)=>{d.setAttribute('aria-selected',j===i);d.classList.toggle('on',j===i)});
+  h.textContent=t.t;by.textContent=t.a;ln.textContent=t.l;const lk=m.querySelector('.listen');if(lk){lk.href=t.u||'#';lk.hidden=!t.u}
+  dots.innerHTML=t.p.map((_,j)=>`<button aria-label="Photo ${j+1} of ${t.p.length}"></button>`).join('');
+  [...dots.children].forEach((b,j)=>b.onclick=()=>{k=j;show()});
+  t.p.forEach(p=>{const im=new Image();im.src=p.s});show();requestAnimationFrame(cord);ui();if(go)play()};
+ discs.forEach((d,i)=>d.addEventListener('click',()=>pick(i,true)));
+ pp.addEventListener('click',()=>{if(!au)return;au.paused?play():au.pause()});
+ const step=n=>{const L=D[cur].p.length;k=(k+n+L)%L;show()};
+ m.querySelector('.prev').onclick=()=>step(-1);m.querySelector('.next').onclick=()=>step(1);
+ img.addEventListener('click',()=>step(1));
+ m.querySelector('.discs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const i=(cur+(e.key==='ArrowRight'?1:-1)+D.length)%D.length;pick(i,true);discs[i].focus()}});
+ addEventListener('resize',()=>requestAnimationFrame(cord));m.querySelector('.discs').addEventListener('scroll',()=>requestAnimationFrame(cord),{passive:true});
+ new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&au&&!au.paused)au.pause()}),{threshold:0}).observe(m);
+ pick(0);
 })();

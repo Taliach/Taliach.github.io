@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<style>/* projects: calmer grain */.grain{opacity:.12!important;animation:none!important}.cover::after{opacity:.18!important}</style>
 <style>
 .cat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--line);margin-top:clamp(40px,6vw,80px)}
 .cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 14px 14px;display:flex;flex-direction:column;min-height:440px}
@@ -62,8 +63,8 @@
 /* ===== archive board: objects floating in a field, mono lists either side ===== */
 .board{position:relative;min-height:100svh;display:grid;grid-template-columns:220px minmax(0,1fr) 220px;gap:28px;padding:84px var(--g) 140px;isolation:isolate}
 .field{position:fixed;inset:0;z-index:-1;overflow:hidden}
-.field img{width:110%;height:110%;margin:-5%;object-fit:cover;filter:blur(3px) saturate(.7) brightness(1.15)}
-.field::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 62%,#bcd0ea 20%);mix-blend-mode:normal;opacity:.82;transition:background .6s}
+.field img{width:110%;height:110%;margin:-5%;object-fit:cover;filter:blur(3px) sepia(.2) saturate(.6) brightness(1.15)}
+.field::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 62%,#e4dccb 26%);mix-blend-mode:normal;opacity:.82;transition:background .6s}
 .side-l,.side-r{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:2px}
 .board h1{font:inherit;font-size:11px;margin:0 0 26px;padding-bottom:6px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between}
 .board i{font-style:normal;opacity:.6}
@@ -119,7 +120,7 @@
 
 .board .cell{transition:opacity .5s,filter .5s,translate .5s,left .8s cubic-bezier(.2,.7,.2,1),top .8s cubic-bezier(.2,.7,.2,1)}
 @media(max-width:1000px){.board .cell{transition:opacity .5s,filter .5s}}
-.field img{filter:blur(9px) saturate(.75) brightness(1.12)}
+.field img{filter:blur(9px) sepia(.2) saturate(.6) brightness(1.12)}
 .watch{padding-left:1.1em}.watch li{margin:4px 0}.watch a{text-decoration-thickness:1px;text-underline-offset:3px}
 .cell button{width:100%}.cover.logo{display:block}.cover.logo{padding:0}.cover.logo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cover.logo .cs,.cover.logo .ct{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .pmedia{margin:22px 0 18px}.pmedia img,.pmedia video{display:block;width:100%;height:auto;box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
@@ -322,9 +323,6 @@
 <div id="panel" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Project details"><button class="close">Close ✕</button><div class="pbody"></div></div></div>
 
 <section class="credits" id="credits" aria-label="Credits and contact" data-sec="Credits" data-mood="credits">
-  <div class="stills" aria-hidden="true">
-    <img src="img/driftwood.jpg" alt=""><img src="img/fall-maple.jpg" alt=""><img src="img/river-rocks.jpg" alt=""><img src="vid/canopy-wide.jpg" alt="">
-  </div>
   <div class="stitch tr" data-stitch="V" aria-hidden="true"></div>
   <div class="stitch bl" data-stitch="B" aria-hidden="true"></div>
   <div class="roll">
