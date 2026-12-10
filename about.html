@@ -37,7 +37,7 @@
 .reel .cap i{color:var(--ink)}
 .snd{all:unset;cursor:pointer;flex:none;font-size:12px;color:var(--ink);padding:5px 12px;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:999px}
 .snd:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.story{margin-top:clamp(110px,15vw,220px)}
+.story{margin-top:clamp(20px,2.5vw,40px)}
 .story .big{grid-column:1/13;font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(44px,6.4vw,100px);line-height:1.05;margin:0 0 clamp(40px,5vw,72px);max-width:14em}
 .story .col{grid-column:span 3;border-top:1px solid var(--ink);padding-top:12px}
 .story h3{font-family:"Pinyon Script",cursive;font-weight:400;font-size:30px;line-height:1;margin:0 0 12px}
@@ -84,6 +84,9 @@
 .rest img{display:block;width:100%;height:clamp(320px,62svh,680px);object-fit:cover;filter:sepia(.18) saturate(.95) brightness(.96)}
 .rest p{position:absolute;left:var(--g);bottom:clamp(18px,3vw,34px);margin:0;color:#fff8ee;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 14px rgba(0,0,0,.6)}
 @media(max-width:600px){.sheet-grid{columns:2}}
+.about-stage .atmos>img.haze.forest{filter:blur(1.5px) saturate(1.12) brightness(.78);inset:-2%;width:104%;height:104%;object-position:50% 60%}
+.about-stage .atmos:has(.forest)::after{background:linear-gradient(180deg,rgba(14,22,10,.1),rgba(14,22,10,.35));mix-blend-mode:normal}
+.wrap .story .lace-a{margin-bottom:12px}
 </style>
 </head>
 <body data-mood="about">
@@ -91,7 +94,7 @@
 <header class="run"><a class="home" href="index.html">Talia Chan</a><span class="now" id="now">About</span><nav><a href="index.html">Career</a><a href="projects.html">Projects</a><a href="about.html" aria-current="page">About</a><a href="mailto:taliachristen@gmail.com">Contact</a></nav></header>
 
 <section class="stage about-stage" data-fx="sun" data-mood="about">
-  <div class="atmos" aria-hidden="true"><img class="haze" src="img/talia-bouquet.jpg" alt=""><div class="sun"></div></div>
+  <div class="atmos" aria-hidden="true"><img class="haze forest" src="img/s-summer-meadow.jpg" alt=""><div class="sun"></div></div>
   <div class="l">
     <h1>Hi, I’m<br>Talia.</h1>
     <p class="intro">I’m in my final year of Behavioural &amp; Cognitive Neuroscience at UBC, after 16 months at Aritzia, Kabam and Unilever. I like the space where research meets taste: figuring out why something works, then making it look and feel right.</p>
@@ -130,8 +133,8 @@
     </div>
     <div class="hares over" aria-hidden="true"><div class="hare"></div></div>
 </section>
-<section class="contact" data-mood="about" aria-label="Camera roll">
-  <h2 class="cs-head">Get to know me through my camera roll.</h2>
+<section class="contact" data-mood="about" aria-label="Playlist">
+  <h2 class="cs-head">Get to know me through my playlist.</h2>
   <div class="mix" id="mix">
     <p class="mix-k mono">Songs I have on repeat · click a CD to play</p>
     <div class="discs" role="tablist" aria-label="Songs I love"><button class="disc" role="tab" aria-selected="true" data-i="0" style="--a:#a9c98f;--art:url(img/covers/noah.jpg)"><span class="cd" aria-hidden="true"></span><span class="t"><b>Godlight</b><i>Noah Kahan</i></span></button><button class="disc" role="tab" aria-selected="false" data-i="1" style="--a:#e0ad62;--art:url(img/covers/fleetwood.jpg)"><span class="cd" aria-hidden="true"></span><span class="t"><b>Rhiannon</b><i>Fleetwood Mac</i></span></button><button class="disc" role="tab" aria-selected="false" data-i="2" style="--a:#8fb6dc;--art:url(img/covers/calvin.jpg)"><span class="cd" aria-hidden="true"></span><span class="t"><b>I’m Not Alone (2019)</b><i>Calvin Harris</i></span></button><button class="disc" role="tab" aria-selected="false" data-i="3" style="--a:#f2a6b8;--art:url(img/covers/olivia.jpg)"><span class="cd" aria-hidden="true"></span><span class="t"><b>stupid song</b><i>Olivia Rodrigo</i></span></button><button class="disc" role="tab" aria-selected="false" data-i="4" style="--a:#e5755d;--art:url(img/covers/sza.jpg)"><span class="cd" aria-hidden="true"></span><span class="t"><b>Love Galore (Alt Version)</b><i>SZA</i></span></button></div>
