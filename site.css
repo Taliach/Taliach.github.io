@@ -592,9 +592,6 @@ figcaption,.cap,.sp-head,.dek,.contents .head,.ix span,.nums div{font-family:"IB
 #aritzia-25 .stage .giant{text-shadow:0 2px 24px rgba(0,0,0,.35)}
 #aritzia-25 .hares.over{color:#f3e3c3}
 
-/* round 11: the contents section starts in the same colour as the intro above, then eases into the page colour */
-.mast>.wrap{padding-top:clamp(44px,5.5vw,84px);background:linear-gradient(180deg,#fff 0%,#fff 22%,color-mix(in srgb,#fff 50%,var(--bg)) 62%,var(--bg) 100%)}
-.mast>.wrap>.contents{margin-top:0}
 
 /* round 12: editorial CD player — paper, hairlines, tracklist; no cord */
 .mix{background:none;color:var(--ink);padding:clamp(22px,3vw,40px) 0 clamp(26px,3.5vw,48px);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:visible;counter-reset:trk}
@@ -633,3 +630,45 @@ figcaption,.cap,.sp-head,.dek,.contents .head,.ix span,.nums div{font-family:"IB
 .liner .listen{color:var(--ink)}
 .mix-note{text-align:left;opacity:.5}
 @media(max-width:760px){.deck{grid-template-columns:1fr;align-items:start}.discs{justify-content:flex-start}}
+
+/* round 13: intro on top, "In this issue" beneath it, both beside the photo */
+.hero-stage .hero-row{align-items:start}
+.hero-stage .hero-row>.hero-col{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:clamp(30px,3.4vw,52px);min-width:0}
+.hero-stage .hero-row>.obj.hero{position:sticky;top:clamp(70px,8vw,100px)}
+.hero-col .introbar{grid-column:auto}
+.hero-col .contents{margin:0;padding:0}
+.hero-col .contents .head{font-size:11px}
+.hero-col .ix{grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"n b yr" "n b role";column-gap:14px;row-gap:2px;align-items:end;padding:12px 10px 10px 0}
+.hero-col .ix .n{grid-area:n;align-self:center}
+.hero-col .ix b{grid-area:b;align-self:center}
+.hero-col .ix .yr{grid-area:yr}
+.hero-col .ix .role-ix{grid-area:role;text-align:right;max-width:22ch;justify-self:end;display:block}
+.hero-col .contents .ix b{font-size:clamp(26px,3.3vw,50px)}
+.hero-col .contents .ix-aritzia b{font-size:clamp(24px,3vw,46px)}
+.hero-col .contents .ix-kabam b{font-size:clamp(22px,2.8vw,42px)}
+@media (max-width:800px){
+ .hero-stage .hero-row>.obj.hero{position:relative;top:auto}
+ .hero-stage .hero-row>.hero-col{grid-column:1;grid-row:auto}
+ .hero-col .ix .role-ix{display:none}
+}
+.mast>.hero-hares{background:linear-gradient(180deg,#fff,var(--bg));margin-top:0!important}
+.hero-col .ix b{justify-self:start;text-align:left}
+
+/* round 14: the intro line runs as one bar across the top, photo and column line up beneath it */
+.hero-stage .hero-row>.hero-stand{grid-column:1/-1;grid-row:1;margin:0;font-size:clamp(26px,3.4vw,54px);line-height:1.12;letter-spacing:-.035em;font-weight:400;max-width:none;padding-bottom:clamp(20px,2.4vw,34px);border-bottom:1px solid rgba(31,27,22,.15);color:#1f1b16}
+.hero-stage .hero-row>.obj.hero,.hero-stage .hero-row>.hero-col{grid-row:2}
+.hero-stage .hero-row{row-gap:clamp(28px,3.4vw,52px)}
+.hero-col .ib-r{border-top:0!important;padding-top:0!important}
+@media (max-width:800px){.hero-stage .hero-row>.obj.hero,.hero-stage .hero-row>.hero-col{grid-row:auto}.hero-stage .hero-row>.hero-stand{font-size:26px}}
+.hero-stage .hero-row>.hero-col{align-self:stretch;justify-content:space-between}.hero-stage .hero-row>.obj.hero{position:relative;top:auto}.hero-col .contents .ix:last-child{border-bottom:0}
+.hero-stage .hero-row>.hero-stand{text-align:left}
+
+/* round 15: even spacing; the photo column is narrower and fills the row's height so both sides end together */
+.hero-stage .hero-row{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:stretch}
+.hero-stage .hero-row>.hero-col{justify-content:flex-start;gap:clamp(36px,4vw,60px)}
+.hero-stage .hero-row>.obj.hero{aspect-ratio:auto;height:auto;max-height:none;min-height:420px;align-self:stretch}
+.hero-stage .hero-row>.obj.hero .main{position:absolute;inset:0;height:auto}
+.hero-stage .hero-row>.obj.hero img{object-fit:cover;object-position:50% 70%}
+@media (max-width:800px){.hero-stage .hero-row>.obj.hero{aspect-ratio:4/5;min-height:0}}
+.hero-col .introbar{align-items:stretch}.hero-col .ib-r{margin:0!important;width:auto;max-width:44em;justify-self:start;align-self:flex-start}
+@media (max-width:800px){.hero-stage .hero-row{grid-template-columns:minmax(0,1fr)}.hero-stage .hero-row>.obj.hero,.hero-stage .hero-row>.hero-col{grid-column:1}}
